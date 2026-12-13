@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bannerfall — a turn-based tactics campaign</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M0 0h10v14L5 10 0 14z' fill='%23b33a32'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>BANNERFALL</h1>
+        <p id="map-name">The Ford at Low Water</p>
+      </div>
+    </div>
+    <div id="phase-box">
+      <div id="phase-label">PLAYER PHASE</div>
+      <div id="turn-label">Turn 1 · Rout the raiders</div>
+    </div>
+    <div id="top-actions">
+      <button id="btn-help" type="button">? Help</button>
+      <button id="btn-sound" type="button">Sound on</button>
+      <button id="btn-restart" type="button">Restart</button>
+      <button id="btn-end" type="button">End Turn ▸</button>
+    </div>
+  </header>
+
+  <section id="middle">
+    <div id="board-wrap">
+      <canvas id="board" width="768" height="576"></canvas>
+      <div id="banner" class="hidden"><span id="banner-text">PLAYER PHASE</span></div>
+      <div id="overlay" class="hidden"></div>
+    </div>
+
+    <aside id="side">
+      <div id="turn-order-wrap">
+        <h2>TURN ORDER</h2>
+        <div id="turn-order"></div>
+      </div>
+
+      <div id="unit-card">
+        <div id="unit-head">
+          <canvas id="unit-portrait" width="64" height="64"></canvas>
+          <div>
+            <div id="unit-name">Select a unit</div>
+            <div id="unit-class">Click a blue banner to command it</div>
+          </div>
+        </div>
+        <div id="unit-hpbar"><div id="unit-hpfill"></div><span id="unit-hptext"></span></div>
+        <div id="unit-stats"></div>
+        <div id="unit-ability"></div>
+      </div>
+
+      <div id="preview" class="hidden"></div>
+
+      <div id="actions">
+        <button id="act-attack" type="button" disabled>⚔ Attack</button>
+        <button id="act-ability" type="button" disabled>✦ Ability</button>
+        <button id="act-wait" type="button" disabled>◔ Wait</button>
+        <button id="act-undo" type="button" disabled>↩ Undo move</button>
+      </div>
+
+      <div id="terrain-card">Hover a tile to read the ground.</div>
+
+      <div id="log-wrap">
+        <h2>BATTLE LOG</h2>
+        <ol id="log"></ol>
+      </div>
+    </aside>
+  </section>
+
+  <footer id="hintbar">
+    <span><b>Click</b> unit → blue tiles move → red tiles attack</span>
+    <span><b>Tab</b> next unit</span>
+    <span><b>Arrows + Enter</b> keyboard command</span>
+    <span><b>E</b> end turn</span>
+    <span><b>Esc</b> cancel</span>
+    <span id="seed-label"></span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
